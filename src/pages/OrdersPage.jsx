@@ -1,8 +1,16 @@
-//read saved orders from context and display each item with total price
-import { useCart } from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders.js'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const { orders } = useCart()
+  const { orders, loading, error } = useMyOrders()
+
+  if (loading) return <Loading />
+
+  if (error) {
+    return <ErrorMessage message={error} />
+  }
 
   if (orders.length === 0) {
     return <p className="muted">No orders placed yet.</p>
@@ -14,25 +22,29 @@ function OrdersPage() {
 
       {orders.map((order) => (
         <article className="card" key={order.id}>
-          <h3>Order placed</h3>
+          <h3>
+            {order.vendorName} · pickup {order.pickupTime}
+          </h3>
 
-          <p>Name: {order.name}</p>
-          <p>Mahallah: {order.mahallah}</p>
-          <p>Pickup time: {order.pickupTime}</p>
+          <p>
+            {order.items
+              .map((item) => `${item.qty}× ${item.name}`)
+              .join(', ')}
+          </p>
 
-          <ul>
-            {order.items.map((line) => (
-              <li key={line.item.id}>
-                {line.item.name} × {line.qty}
-                {' — RM '}
-                {(line.item.price * line.qty).toFixed(2)}
-              </li>
-            ))}
-          </ul>
+          <p className="muted">
+            Placed{' '}
+            {order.createdAt
+              ? order.createdAt.toDate().toLocaleString('en-MY')
+              : 'just now'}
+          </p>
 
           <p className="price">
-            Total: RM {order.total.toFixed(2)}
+            RM {order.total.toFixed(2)}
           </p>
+          
+          <OrderStatus status={order.status} />
+          {order.status === 'Received' && <OrderActions order={order} />}
         </article>
       ))}
     </section>
