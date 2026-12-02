@@ -1,31 +1,44 @@
-//displays vendor's menu items with sorting and add to cart button
+import { useEffect, useState } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import { useCart } from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { subscribeToMenu } from '../services/vendors.js'
+import { Loading, ErrorMessage } from './Status.jsx'
 import MenuItemCard from './MenuItemCard.jsx'
 
-function MenuListContent({ items, user }) {
+function MenuListContent({ vendorId, vendorName, user }) {
   const { addToCart } = useCart()
+
   const [sortBy, setSortBy] = useLocalStorage(
-  user ? 'ce-sort-' + user.uid : 'ce-sort-guest',
+    user ? 'ce-sort-' + user.uid : 'ce-sort-guest',
     'default',
     Boolean(user)
-)
-  const sortedItems = [...items]
+  )
 
-  if (sortBy === 'price-low') {
-    sortedItems.sort((a, b) => a.price - b.price)
-  } else if (sortBy === 'price-high') {
-    sortedItems.sort((a, b) => b.price - a.price)
-  } else if (sortBy === 'popular') {
-    sortedItems.sort(
-      (a, b) => Number(b.popular === true) - Number(a.popular === true)
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    setLoading(true)
+    setError(null)
+    setItems([])
+
+    const stopMenu = subscribeToMenu(
+      vendorId,
+      sortBy,
+      (menu) => {
+        setItems(menu)
+        setLoading(false)
+      },
+      (err) => {
+        setError(err.message)
+        setLoading(false)
+      }
     )
-  }
 
-  if (items.length === 0) {
-    return <p className="muted">No items on this menu yet.</p>
-  }
+    return () => stopMenu()
+  }, [vendorId, sortBy])
 
   return (
     <>
@@ -38,7 +51,7 @@ function MenuListContent({ items, user }) {
           value={sortBy}
           onChange={(event) => setSortBy(event.target.value)}
         >
-          <option value="default">Original order</option>
+          <option value="default">Default order</option>
           <option value="price-low">Price: low to high</option>
           <option value="price-high">Price: high to low</option>
           <option value="popular">Popular first</option>
@@ -51,20 +64,31 @@ function MenuListContent({ items, user }) {
         )}
       </div>
 
-      <div className="grid">
-        {sortedItems.map((item) => (
-          <MenuItemCard
-            key={item.id}
-            item={item}
-            onAdd={addToCart}
-          />
-        ))}
-      </div>
+      {loading ? (
+        <Loading />
+      ) : error ? (
+        <ErrorMessage
+          message={error}
+          onRetry={() => window.location.reload()}
+        />
+      ) : items.length === 0 ? (
+        <p className="muted">No items to display.</p>
+      ) : (
+        <div className="grid">
+          {items.map((item) => (
+            <MenuItemCard
+              key={item.id}
+              item={{ ...item, vendorName }}
+              onAdd={addToCart}
+            />
+          ))}
+        </div>
+      )}
     </>
   )
 }
 
-  function MenuList({ items }) {
+function MenuList({ vendorId, vendorName }) {
   const { user, loading } = useAuth()
 
   if (loading) {
@@ -73,12 +97,12 @@ function MenuListContent({ items, user }) {
 
   return (
     <MenuListContent
-      key={user?.uid ?? 'guest'}
-      items={items}
+      key={`${user?.uid ?? 'guest'}:${vendorId}`}
+      vendorId={vendorId}
+      vendorName={vendorName}
       user={user}
     />
   )
-  }
-
+}
 
 export default MenuList

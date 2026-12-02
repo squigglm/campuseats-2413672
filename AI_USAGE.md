@@ -32,3 +32,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with login, resgistration, saving user's sorting preference choices and debugging 
 - What I kept, changed or rejected, and why: I kept most of the code but asked for change because the AI doesn't let users sort if not logged in 
 - One thing the AI got wrong and how I fixed it: It disabled sorting for guests. I remove the restriction so everyone could use it. But if logged in, the user's sort preferences will be saved
+
+## Week 6
+- Tool(s): ChatGPT
+- What I asked for: Help with the orders display, tracker,, sorting menus and debugging 
+- What I kept, changed or rejected, and why: I kept suggested fixes. The AI suggested to move sorting choice from MenuList to VendorPage. I asked to keep it in MenuList to avoid too many changes on existing code
+- One thing the AI got wrong and how I fixed it: The OrdersPage code left out the order tracker. I imported OrderStatus so each order displayed its progress

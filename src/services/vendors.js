@@ -1,4 +1,4 @@
-import { collection, doc, onSnapshot, writeBatch } from 'firebase/firestore'
+import { collection, doc, onSnapshot, writeBatch, query, orderBy} from 'firebase/firestore'
 import { db } from '../firebase.js'
  
 // Every subscribe function returns an unsubscribe function for useEffect cleanup.
@@ -19,16 +19,34 @@ export function subscribeToVendor(vendorId, onData, onError) {
 }
  
 // Menus are a subcollection: vendors/{vendorId}/menu/{itemId}
-export function subscribeToMenu(vendorId, onData, onError) {
+export function subscribeToMenu(vendorId, sortBy, onData, onError) {
   // TODO 1: copy subscribeToVendors, but listen to collection(db, 'vendors', vendorId, 'menu')
   // Hint: map each doc to ({ id: d.id, vendorId, ...d.data() }) so the cart knows the vendor.
-  return onSnapshot(
-    collection(db, 'vendors', vendorId, 'menu'),
-    (snap) => onData(snap.docs.map((d) => ({ id: d.id, vendorId, ...d.data() }))),
-    onError,
-  )
+  const menuSort = collection(db, 'vendors', vendorId, 'menu')
+  let menuQuery = menuSort
+
+  if (sortBy === 'price-low') {
+      menuQuery = query(menuSort, orderBy('price', 'asc'))
+    } else if (sortBy === 'price-high') {
+      menuQuery = query(menuSort, orderBy('price', 'desc'))
+    } else if (sortBy === 'popular') {
+      menuQuery = query(menuSort, orderBy('popularity', 'desc'))
+    }
+    
+    return onSnapshot(
+      menuQuery,
+      (snapshot) =>
+        onData(
+          snapshot.docs.map((d) => ({
+            id: d.id,
+            vendorId,
+            ...d.data(),
+          }))
+        ),
+      onError,
+    )
 }
- 
+
 // One-off: copy public/api/vendors.json into Firestore. A batch writes all or nothing.
 export async function seedDemoData(vendors) {
   const batch = writeBatch(db)
