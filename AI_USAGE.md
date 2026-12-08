@@ -35,6 +35,12 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 
 ## Week 6
 - Tool(s): ChatGPT
-- What I asked for: Help with the orders display, tracker,, sorting menus and debugging 
+- What I asked for: Help with the orders display, tracker, sorting menus and debugging 
 - What I kept, changed or rejected, and why: I kept suggested fixes. The AI suggested to move sorting choice from MenuList to VendorPage. I asked to keep it in MenuList to avoid too many changes on existing code
 - One thing the AI got wrong and how I fixed it: The OrdersPage code left out the order tracker. I imported OrderStatus so each order displayed its progress
+
+## Week 7
+- Tool(s): ChatGPT
+- What I asked for: Help with fixing errors, setting up user roles and Firestore rules. I also asked for help on adding the popularity for personal feature and create cleaner design
+- What I kept, changed or rejected, and why: I kept the suggestions that suits the lab instructions when combining with existing code. I limit the popularity from 1-3
+- One thing the AI got wrong and how I fixed it: -

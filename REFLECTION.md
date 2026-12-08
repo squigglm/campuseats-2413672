@@ -47,3 +47,40 @@ Code that sort and reads (in vendors.js):
 - menuQuery = query(menuRef, orderBy('price', 'desc'))
 - menuQuery = query(menuRef, orderBy('popularity', 'desc'))
 - onSnapshot
+
+# Week 7 reflection
+1. Copy one rule from your firestore.rules (the order or the 
+menu rule) and explain it line by line: who is allowed, and which 
+condition stops everyone else.
+
+Menu rule
+
+- match /menu/{itemId}      :Rule applies to each menu item inside a vendor shop
+- allow read: if true;      :Everyone can view the menu
+- allow write: if isAdmin()     :Only Admins can add, update or delete menu items
+- || signedIn() && vendorOwner(vendorId) == request.auth.uid        :Or the shop owners
+
+From the rule, anyone who is not admin or vendor owner are only allowed to read.
+Only admin or vendor owner could add, update or delete menu items.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+- users
+    > read: Users can read their own profile. Admins can read all profiles.
+    > write: Users can create their own profile with the role student. Admins can update or delete any profile and can approve account as vendor or admin.
+- vendors
+    > read: Everyone can read approved shops. Admins can read all shops and approve request to open shop.
+    > write: Signed-in users can apply to open shop under their own UID but not yet appear if not approved by admins. The shop will appear if Admins approve. Owners can update their shop but cannot change its account approval or owner of shop. Admins can create, update or delete shops.
+- menu
+    > read: Everyone
+    > write: The shop owner or an admin can add, update or delete menu items.
+- orders
+    > read: The student who placed the order, its vendor owner, or an admin.
+    > write: Signed-in users can create orders under their own UID. Vendor owners can update only the status. Students can update only pickup time or delete their own order while it is Received.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+- Hiding vendor buttons in React only removes them from the screen
+- A student can still send a request directly to Firestore to change menu price
+- Firestore security rules check whether the person is admin or shop owner
+- Firestore will reject the change if not admin or shop owner

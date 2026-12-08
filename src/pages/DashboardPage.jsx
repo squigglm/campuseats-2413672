@@ -14,7 +14,7 @@ function DashboardPage() {
   <Link to="/become-vendor">Apply</Link>.</p>
   return (
     <section>
-      <h2 className="section-title">{vendor.name} dashboard</h2>
+      <h2 className="section-title">{vendor.name} Dashboard</h2>
       <label><input type="checkbox" checked={vendor.isOpen}
         onChange={(e) => setVendorOpen(vendor.id, e.target.checked)} /> Open now
       </label>
