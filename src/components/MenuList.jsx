@@ -6,7 +6,7 @@ import { subscribeToMenu } from '../services/vendors.js'
 import { Loading, ErrorMessage } from './Status.jsx'
 import MenuItemCard from './MenuItemCard.jsx'
 
-function MenuListContent({ vendorId, vendorName, user }) {
+function MenuListContent({ vendorId, vendorName, vendorOwnerUid, user }) {
   const { addToCart } = useCart()
 
   const [sortBy, setSortBy] = useLocalStorage(
@@ -78,7 +78,7 @@ function MenuListContent({ vendorId, vendorName, user }) {
           {items.map((item) => (
             <MenuItemCard
               key={item.id}
-              item={{ ...item, vendorName }}
+              item={{ ...item, vendorName, vendorOwnerUid }}
               onAdd={addToCart}
             />
           ))}
@@ -88,7 +88,7 @@ function MenuListContent({ vendorId, vendorName, user }) {
   )
 }
 
-function MenuList({ vendorId, vendorName }) {
+function MenuList({ vendorId, vendorName, vendorOwnerUid }) {
   const { user, loading } = useAuth()
 
   if (loading) {
@@ -100,6 +100,7 @@ function MenuList({ vendorId, vendorName }) {
       key={`${user?.uid ?? 'guest'}:${vendorId}`}
       vendorId={vendorId}
       vendorName={vendorName}
+      vendorOwnerUid={vendorOwnerUid}
       user={user}
     />
   )

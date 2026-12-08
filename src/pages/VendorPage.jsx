@@ -39,6 +39,7 @@ function VendorPage() {
       <MenuList
         vendorId={id}
         vendorName={vendor.name}
+        vendorOwnerUid={vendor.ownerUid ?? null}
       />
     </section>
   )
