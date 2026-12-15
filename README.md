@@ -1,4 +1,4 @@
-Live URL:  https://campuseats-2413672.web.app/orders
+Live URL:  https://campuseats-2413672.web.app
 
 # React + Vite
 

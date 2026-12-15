@@ -84,3 +84,27 @@ Only admin or vendor owner could add, update or delete menu items.
 - A student can still send a request directly to Firestore to change menu price
 - Firestore security rules check whether the person is admin or shop owner
 - Firestore will reject the change if not admin or shop owner
+
+## Week 8 reflection
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+
+- Pickup time outside opening hours
+    > check: Time outside opening hours produces a pickup-time error
+    > catch: Orders outside opening hours accepted
+- Missing field in checkout
+    > check: Empty name/mahallah/pickup time, each will produce error
+    > catch: Form accepts incomplete details
+- Price sorting
+    > check: Price appear from low to high or high to low, as selected
+    > catch: Item appears in the wrong price order
+
+2. Your deployment: the steps you ran, your live URL, and one 
+problem you hit (e.g. 404 on refresh) with its fix.
+
+- Steps: Using 'npm run build' and logged in using 'firebase login', set up hosting with 'firebase init hosting'. I select existing project and used dist as public directory. I chose Yes for single-page app option. Then ran 'firebase deploy --only hosting'
+- Live URL: https://campuseats-2413672.web.app
+- Problem and fix: My build failed at first because the import and export of CartProvider did not match. I added 'default' to CartProvider export to match the import in App.jsx
+
+3. One decision from Weeks 5–8 you would make differently now, and why.
+
+I would write tests earlier to check smaller parts as I added them. This would help me catch mistakes earlier and feel more confident when changing code.

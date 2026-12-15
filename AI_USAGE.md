@@ -44,3 +44,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with fixing errors, setting up user roles and Firestore rules. I also asked for help on adding the popularity for personal feature and create cleaner design
 - What I kept, changed or rejected, and why: I kept the suggestions that suits the lab instructions when combining with existing code. I limit the popularity from 1-3
 - One thing the AI got wrong and how I fixed it: -
+
+## Week 8
+- Tool(s): ChatGPT
+- What I asked for: Help with React profiler, checking my code, fixing errors, running tests and setting up Firebase Hosting
+- What I kept, changed or rejected, and why: I kept the suggestions that suits the lab and fitted the code. For sorting feature, I added tests for price, popularity, original list and an empty menu
+- One thing the AI got wrong and how I fixed it: -
