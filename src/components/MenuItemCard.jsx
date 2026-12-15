@@ -1,4 +1,6 @@
 //displays one menu item with add to cart button
+import { memo } from 'react'// …the component stays the same…
+
 function MenuItemCard({ item, onAdd }) {
   return (
     <article className="card menu-card">
@@ -14,4 +16,4 @@ function MenuItemCard({ item, onAdd }) {
   )
 }
  
-export default MenuItemCard
+export default memo(MenuItemCard)   // re-render only when item or onAdd change
