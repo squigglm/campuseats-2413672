@@ -17,6 +17,11 @@
     "name": "My orders",
     "short_name": "Orders",
     "url": "/orders"
+  },
+  {
+    "name": "Cheapest first",
+    "short_name": "Cheapest",
+    "url": "/vendor/2413672-ivory-cafe?sort=price"
   }
 ]
 }

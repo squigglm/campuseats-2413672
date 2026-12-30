@@ -5,6 +5,7 @@ import { useAuth } from '../hooks/useAuth.js'
 import { subscribeToMenu } from '../services/vendors.js'
 import { Loading, ErrorMessage } from './Status.jsx'
 import MenuItemCard from './MenuItemCard.jsx'
+import { useSearchParams } from 'react-router'
 
 function MenuListContent({ vendorId, vendorName, vendorOwnerUid, user }) {
   const { addToCart } = useCart()
@@ -14,6 +15,21 @@ function MenuListContent({ vendorId, vendorName, vendorOwnerUid, user }) {
     'default',
     Boolean(user)
   )
+  const [params, setParams] = useSearchParams()
+
+  const activeSort =
+    params.get('sort') === 'price' ? 'price-low' : sortBy
+
+  function handleSortChange(event) {
+    setSortBy(event.target.value)
+
+    // Remove the shortcut's sorting instruction when the user chooses again.
+    if (params.has('sort')) {
+      const nextParams = new URLSearchParams(params)
+      nextParams.delete('sort')
+      setParams(nextParams, { replace: true })
+    }
+  }
 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -26,7 +42,7 @@ function MenuListContent({ vendorId, vendorName, vendorOwnerUid, user }) {
 
     const stopMenu = subscribeToMenu(
       vendorId,
-      sortBy,
+      activeSort,
       (menu) => {
         setItems(menu)
         setLoading(false)
@@ -38,7 +54,7 @@ function MenuListContent({ vendorId, vendorName, vendorOwnerUid, user }) {
     )
 
     return () => stopMenu()
-  }, [vendorId, sortBy])
+  }, [vendorId, activeSort])
 
   return (
     <>
@@ -48,8 +64,8 @@ function MenuListContent({ vendorId, vendorName, vendorOwnerUid, user }) {
         <select
           id="menu-sort"
           className="sort-select"
-          value={sortBy}
-          onChange={(event) => setSortBy(event.target.value)}
+          value={activeSort}
+          onChange={handleSortChange}
         >
           <option value="default">Default order</option>
           <option value="price-low">Price: low to high</option>
