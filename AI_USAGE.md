@@ -56,3 +56,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with the manifest, install button, offline testing and my “Cheapest first” shortcut
 - What I kept, changed or rejected, and why: I kept the changes that followed the lab and fitted my existing MenuList. When the new shortcut did not appear, I changed the cache version, cleared the old site data and reinstalled the app. I checked the result by opening the shortcut and testing the sorting.
 - One thing the AI got wrong and how I fixed it: -
+
+## Week 10
+- Tool(s): ChatGPT.
+- What I asked for: Help with Workbox, the update message and checking whether the app works offline.
+- What I kept, changed or rejected, and why: I kept the suggestions that matched the lab and my existing code. I tested the app offline and checked that clicking Reload showed the updated version. I also added a short explanation about my saved sorting choice to README.
+- One thing the AI got wrong and how I fixed it: -
