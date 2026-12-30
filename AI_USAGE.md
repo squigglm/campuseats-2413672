@@ -50,3 +50,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with React profiler, checking my code, fixing errors, running tests and setting up Firebase Hosting
 - What I kept, changed or rejected, and why: I kept the suggestions that suits the lab and fitted the code. For sorting feature, I added tests for price, popularity, original list and an empty menu
 - One thing the AI got wrong and how I fixed it: -
+
+## Week 9
+- Tool(s): ChatGPT
+- What I asked for: Help with the manifest, install button, offline testing and my “Cheapest first” shortcut
+- What I kept, changed or rejected, and why: I kept the changes that followed the lab and fitted my existing MenuList. When the new shortcut did not appear, I changed the cache version, cleared the old site data and reinstalled the app. I checked the result by opening the shortcut and testing the sorting.
+- One thing the AI got wrong and how I fixed it: -
