@@ -22,3 +22,10 @@ localStorage, so Workbox does not need to cache it.
 Each logged-in user has their own saved choice, using a key such as
 ce-sort-USER_UID. Guests can also sort the menu, but their choice
 is not saved. The menu items themselves still come from Firestore.
+
+
+## Week 11: sorting offline
+
+I opened Ivory Cafe's menu online, then stopped the preview server
+and switched the browser offline. Sorting by price and popularity
+still worked using the menu saved on the device.
