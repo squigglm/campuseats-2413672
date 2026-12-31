@@ -1,11 +1,12 @@
-//displays the cart, connect the buttons to its functions (change and remove), handle checkout
+// Displays the cart and handles checkout.
 import { useState } from 'react'
-import { useAuth } from '../hooks/useAuth.js'
-import { placeOrders } from '../services/orders.js'
 import { useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth.js'
+import { useCart } from '../hooks/useCart.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
+import { placeOrders } from '../services/orders.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
-import { useCart } from '../hooks/useCart.js'
 
 function CartPage() {
   const {
@@ -16,22 +17,32 @@ function CartPage() {
     clearCart,
   } = useCart()
 
-const { user } = useAuth()
-const [error, setError] = useState('')
-const navigate = useNavigate()
-  
-async function handlePlaceOrder(details) {
+  const { user } = useAuth()
+  const [error, setError] = useState('')
+  const navigate = useNavigate()
+  const online = useOnlineStatus()
+
+  async function handlePlaceOrder(details) {
     setError('')
 
+    if (!online) {
+      placeOrders(user, cart, details).catch((err) =>
+        console.error('Not sent:', err)
+      )
+
+      clearCart()
+      navigate('/orders')
+      return
+    }
+
     try {
-      // TODO 4: await placeOrders(user, cart, details), then clearCart(), then navigate('/orders')
       await placeOrders(user, cart, details)
       clearCart()
       navigate('/orders')
     } catch (err) {
       setError(`Could not place the order: ${err.message}`)
     }
-}
+  }
 
   if (cart.length === 0) {
     return (
@@ -39,7 +50,7 @@ async function handlePlaceOrder(details) {
         Your cart is empty. Pick something from a menu first.
       </p>
     )
-  }  
+  }
 
   return (
     <div className="cart-layout">
@@ -61,12 +72,16 @@ async function handlePlaceOrder(details) {
           Total: RM {total.toFixed(2)}
         </p>
 
-        {error && <p className="field-error" role="alert">{error}</p>}
+        {error && (
+          <p className="field-error" role="alert">
+            {error}
+          </p>
+        )}
       </div>
 
-      <CheckoutForm 
-       defaultName={user?.displayName ?? ''}
-       onPlaceOrder={handlePlaceOrder}   
+      <CheckoutForm
+        defaultName={user?.displayName ?? ''}
+        onPlaceOrder={handlePlaceOrder}
       />
     </div>
   )

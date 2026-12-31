@@ -62,3 +62,9 @@ Add a new section every week, before you tag. Did not use AI? Write "None" under
 - What I asked for: Help with Workbox, the update message and checking whether the app works offline.
 - What I kept, changed or rejected, and why: I kept the suggestions that matched the lab and my existing code. I tested the app offline and checked that clicking Reload showed the updated version. I also added a short explanation about my saved sorting choice to README.
 - One thing the AI got wrong and how I fixed it: -
+
+## Week 11
+- Tool(s): ChatGPT.
+- What I asked for: Help making menus and orders work offline, adding the offline message and debugging the problem on Reload button.
+- What I kept, changed or rejected, and why: I kept the changes that followed the lab and fitted my code. I checked that orders and menu items added offline appeared in Firestore after reconnecting. I also ran the tests and checked the disabled buttons.
+- One thing the AI got wrong and how I fixed it: -

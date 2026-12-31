@@ -4,7 +4,7 @@ import OrderStatus from '../components/OrderStatus.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 
 function OrdersPage() {
-  const { orders, loading, error } = useMyOrders()
+  const { orders, loading, error, fromCache } = useMyOrders()
 
   if (loading) return <Loading />
 
@@ -12,13 +12,19 @@ function OrdersPage() {
     return <ErrorMessage message={error} />
   }
 
-  if (orders.length === 0) {
-    return <p className="muted">No orders placed yet.</p>
-  }
-
   return (
     <section>
       <h2 className="section-title">Your orders</h2>
+
+      {fromCache && (
+        <p className="cache-note">
+          Saved copy from your last connection.
+        </p>
+      )}
+
+      {orders.length === 0 && (
+        <p className="muted">No orders placed yet.</p>
+      )}
 
       {orders.map((order) => (
         <article className="card" key={order.id}>
@@ -42,9 +48,18 @@ function OrdersPage() {
           <p className="price">
             RM {order.total.toFixed(2)}
           </p>
-          
+
           <OrderStatus status={order.status} />
-          {order.status === 'Received' && <OrderActions order={order} />}
+
+          {order.pending && (
+            <p className="pending-note">
+              Waiting to send: it will go automatically when you are online.
+            </p>
+          )}
+
+          {order.status === 'Received' && (
+            <OrderActions order={order} />
+          )}
         </article>
       ))}
     </section>

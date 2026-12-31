@@ -5,7 +5,7 @@ import { db } from '../firebase.js'
 export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
-export async function placeOrders(user, cart, details) {
+export function placeOrders(user, cart, details) {
   const byVendor = new Map()
   for (const line of cart) {
     const lines = byVendor.get(line.item.vendorId) ?? []
@@ -28,22 +28,34 @@ export async function placeOrders(user, cart, details) {
       createdAt: serverTimestamp(),
     })
   }
-  await batch.commit()
+  return batch.commit()
 }
  
 export function subscribeToMyOrders(uid, onData, onError) {
-  // TODO 3: const q = query(collection(db, 'orders'), where(...))  only this student's orders
-  // Hint: the field is 'studentUid' and it must equal uid
-  const q = query(collection(db, 'orders'), where('studentUid', '==', uid))
+  const q = query(
+    collection(db, 'orders'),
+    where('studentUid', '==', uid)
+  )
+
   return onSnapshot(
     q,
+    { includeMetadataChanges: true },
     (snapshot) => {
-      const orders = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
-      // newest first; sorted here because where() + orderBy() on another field needs an index
-      orders.sort((a, b) => (b.createdAt?.toMillis?.() ?? Date.now()) - (a.createdAt?.toMillis?.() ?? Date.now()))
-      onData(orders)
+      const orders = snapshot.docs.map((d) => ({
+        id: d.id,
+        ...d.data(),
+        pending: d.metadata.hasPendingWrites,
+      }))
+
+      orders.sort(
+        (a, b) =>
+          (b.createdAt?.toMillis?.() ?? Date.now()) -
+          (a.createdAt?.toMillis?.() ?? Date.now())
+      )
+
+      onData(orders, snapshot.metadata.fromCache)
     },
-    onError,
+    onError
   )
 }
 

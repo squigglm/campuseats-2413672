@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 import { authErrorMessage } from '../authErrors.js'
+import { useOnlineStatus } from '../hooks/useOnlineStatus.js'
  
 function LoginPage() {
   const { login, loginWithGoogle } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const goTo = location.state?.from ?? '/' // where the guest was going
+  const online = useOnlineStatus()
  
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -51,10 +53,12 @@ function LoginPage() {
         <input id="password" type="password" value={password}
           onChange={(e) => setPassword(e.target.value)} required />
         {error && <p className="field-error" role="alert">{error}</p>}
-        <button type="submit" className="btn" disabled={busy}>
+        {!online && (<p className="field-error">You need a connection to log in. </p>)}
+        <button type="submit" className="btn" disabled={busy || !online}>
           {busy ? 'Logging in…' : 'Log in'}
         </button>
-        <button type="button" className="btn btn-outline" onClick={handleGoogle}>
+        <button type="button" className="btn btn-outline"
+          onClick={handleGoogle} disabled={!online}>
           Continue with Google
         </button>
          <p className="muted">No account? <Link to="/register" 
